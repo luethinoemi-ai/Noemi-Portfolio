@@ -12,6 +12,7 @@ import Drawings from "./components/sections/Drawings";
 import Projects from "./components/sections/Projects";
 import Contact from "./components/sections/Contact";
 import Impressum from "./components/sections/Impressum";
+import World from "./pages/World";
 
 export default function App() {
   return (
@@ -39,6 +40,7 @@ export default function App() {
               </>
             }
           />
+          <Route path="/world" element={<World />} />
           <Route path="/motorcycle" element={<Motorcycle />} />
           <Route path="/drawings" element={<Drawings />} />
           <Route path="/projects" element={<Projects />} />
