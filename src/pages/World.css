@@ -1,0 +1,165 @@
+.world-page {
+  min-height: 100vh;
+  padding: 7rem 1.5rem 3rem;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.world-header {
+  max-width: 1200px;
+  margin: 0 auto 2rem;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+}
+
+.world-header h1 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  margin: 0.5rem 0;
+}
+
+.world-header p {
+  opacity: 0.7;
+}
+
+.world-eyebrow {
+  color: var(--accent-light);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+}
+
+.world-back {
+  color: var(--accent-light);
+  text-decoration: none;
+}
+
+.world-container {
+  position: relative;
+
+  width: 100%;
+  max-width: 1200px;
+  height: min(70vh, 700px);
+
+  margin: 0 auto;
+
+  border: 1px solid var(--border);
+  border-radius: 20px;
+
+  overflow: hidden;
+  background: #0b0b0d;
+}
+
+.world-container canvas {
+  display: block;
+}
+
+.world-hint {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+
+  padding: 0.7rem 1rem;
+
+  border-radius: 999px;
+  background: rgba(20, 20, 24, 0.85);
+
+  color: #f2f2f4;
+  font-size: 0.8rem;
+
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.world-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.world-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 1.5rem;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+}
+
+.world-card {
+  position: relative;
+
+  width: 100%;
+  max-width: 440px;
+
+  padding: 2rem;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+
+  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.3);
+}
+
+.world-card h2 {
+  margin-bottom: 1rem;
+}
+
+.world-card p {
+  line-height: 1.7;
+  opacity: 0.8;
+}
+
+.world-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+
+  border: none;
+  background: transparent;
+
+  color: var(--text);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.world-action {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.8rem 1.2rem;
+
+  background: var(--accent);
+  color: var(--on-accent);
+
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .world-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .world-container {
+    height: 55vh;
+    min-height: 350px;
+  }
+
+  .world-hint {
+    font-size: 0.65rem;
+    white-space: normal;
+    text-align: center;
+    width: max-content;
+    max-width: 90%;
+  }
+}
