@@ -1,4 +1,4 @@
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
@@ -157,8 +157,6 @@ function WaterStream({
   colorA,
   colorB,
 }) {
-  const materialRef = useRef();
-
   const geometry = useMemo(
     () => createWaterfallGeometry(width, height),
     [width, height]
@@ -189,18 +187,22 @@ function WaterStream({
   );
 
   useFrame((state) => {
-    if (!materialRef.current) return;
-
-    materialRef.current.uniforms.uTime.value =
+    material.uniforms.uTime.value =
       state.clock.elapsedTime;
   });
+
+  useEffect(() => {
+    return () => {
+      geometry.dispose();
+      material.dispose();
+    };
+  }, [geometry, material]);
 
   return (
     <mesh
       geometry={geometry}
       material={material}
       position={offset}
-      ref={materialRef}
     />
   );
 }
@@ -214,7 +216,6 @@ export default function Waterfall({
 }) {
   return (
     <group position={position}>
-
       <WaterStream
         width={width}
         height={height}
@@ -244,7 +245,6 @@ export default function Waterfall({
         colorA="#a4e9f4"
         colorB="#ffffff"
       />
-
     </group>
   );
 }
