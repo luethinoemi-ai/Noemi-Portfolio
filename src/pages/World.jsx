@@ -1,6 +1,6 @@
 import { useState, Suspense, lazy } from "react";
 import { Link } from "react-router-dom";
-
+import { useTheme } from "../theme/context";
 import { worldItems } from "../data/world";
 
 import "./World.css";
@@ -15,6 +15,8 @@ export default function World() {
   const selectedItem = selectedId
     ? worldItems[selectedId]
     : null;
+
+  const { theme } = useTheme();
 
   return (
     <section className="world-page">
@@ -46,7 +48,11 @@ export default function World() {
             </div>
           }
         >
-          <WorldScene onSelect={setSelectedId} />
+         <WorldScene
+          onSelect={setSelectedId}
+         theme={theme}
+        />
+        
         </Suspense>
 
         <div className="world-hint">
