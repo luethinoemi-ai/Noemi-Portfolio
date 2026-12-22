@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
@@ -264,7 +264,7 @@ const CircularCarousel = ({
   const [ready, setReady] = useState(false);
   const [dragging, setDragging] = useState(false);
   const readyRef = useRef(false);
-  readyRef.current = ready;
+  useEffect(() => { readyRef.current = ready; }, [ready]);
 
   const stateRef = useRef({
     angle: 0,
@@ -314,10 +314,10 @@ const CircularCarousel = ({
     reduced
   };
   const settingsRef = useRef(settings);
-  settingsRef.current = settings;
+  useEffect(() => { settingsRef.current = settings; });
 
   const onChangeRef = useRef(onChange);
-  onChangeRef.current = onChange;
+  useEffect(() => { onChangeRef.current = onChange; }, [onChange]);
 
   const dragSign = layout.inward ? -1 : 1;
   const directionSign = (direction === 'right' ? 1 : -1) * dragSign;
@@ -328,9 +328,9 @@ const CircularCarousel = ({
   }, [directionSign]);
 
   const incomingRef = useRef(incoming);
-  incomingRef.current = incoming;
+  useEffect(() => { incomingRef.current = incoming; }, [incoming]);
   const listRef = useRef(list);
-  listRef.current = list;
+  useEffect(() => { listRef.current = list; }, [list]);
   const sourcesKey = incoming.map(item => item.src).join('|');
 
   useEffect(() => {
@@ -754,7 +754,7 @@ const CircularCarousel = ({
       setDragging(true);
       try {
         rootRef.current.setPointerCapture(event.pointerId);
-      } catch {}
+      } catch (error) { console.warn("Carousel pointer capture failed:", error); }
     }
     const perPixel = 180 / (Math.PI * s.radius * state.fit);
     state.angle = press.angle + (delta - press.origin) * perPixel * (s.layout.inward ? -1 : 1);
@@ -962,3 +962,4 @@ const CircularCarousel = ({
 };
 
 export default CircularCarousel;
+
