@@ -2,39 +2,57 @@ import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
+function createRandom(seed) {
+  let value = seed >>> 0;
+
+  return () => {
+    value = (1664525 * value + 1013904223) >>> 0;
+    return value / 4294967296;
+  };
+}
+
 export default function Grass({
   count = 350,
   radius = 2.5,
   position = [0, 0.3, 0],
   color = "#8fb879",
   windStrength = 0.08,
+  seed = 42,
 }) {
-  const meshRef = useRef();
+  const meshRef = useRef(null);
 
-  const dummy = useMemo(() => new THREE.Object3D(), []);
+  const dummy = useMemo(
+    () => new THREE.Object3D(),
+    []
+  );
 
   const blades = useMemo(() => {
+    const random = createRandom(seed);
     const result = [];
 
     for (let i = 0; i < count; i++) {
-      const angle = Math.random() * Math.PI * 2;
-      const distance = Math.sqrt(Math.random()) * radius;
+      const angle = random() * Math.PI * 2;
+      const distance = Math.sqrt(random()) * radius;
 
       result.push({
         x: Math.cos(angle) * distance,
         z: Math.sin(angle) * distance,
-        height: 0.15 + Math.random() * 0.25,
-        rotation: Math.random() * Math.PI * 2,
-        phase: Math.random() * Math.PI * 2,
-        scale: 0.6 + Math.random() * 0.8,
+        height: 0.15 + random() * 0.25,
+        rotation: random() * Math.PI * 2,
+        phase: random() * Math.PI * 2,
+        scale: 0.6 + random() * 0.8,
       });
     }
 
     return result;
-  }, [count, radius]);
+  }, [count, radius, seed]);
 
   const geometry = useMemo(() => {
-    const shape = new THREE.ConeGeometry(0.035, 0.35, 3);
+    const shape = new THREE.ConeGeometry(
+      0.025,
+      0.35,
+      3
+    );
 
     shape.translate(0, 0.175, 0);
 
@@ -62,11 +80,7 @@ export default function Grass({
         Math.sin(time * 1.2 + blade.phase) *
         windStrength;
 
-      dummy.position.set(
-        blade.x,
-        0,
-        blade.z
-      );
+      dummy.position.set(blade.x, 0, blade.z);
 
       dummy.rotation.set(
         wind,
