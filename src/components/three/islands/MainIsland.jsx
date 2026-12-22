@@ -1,4 +1,3 @@
-import { useMemo } from "react";
 import { Float, Text } from "@react-three/drei";
 
 import IslandTerrain from "../environment/IslandTerrain";
@@ -7,8 +6,72 @@ import Rocks from "../environment/Rocks";
 import SakuraTree from "../environment/SakuraTree";
 import Torii from "../environment/Torii";
 import Pond from "../environment/Pond";
+import WaterChannel from "../environment/WaterChannel";
 import Waterfall from "../environment/Waterfall";
 import WaterParticles from "../environment/WaterParticles";
+
+function StonePath() {
+  return (
+    <group>
+      {Array.from({ length: 9 }, (_, i) => {
+        const t = i / 8;
+
+        return (
+          <mesh
+            key={i}
+            position={[
+              -1.5 + t * 2.1,
+              0.29,
+              1.35 - Math.sin(t * Math.PI) * 0.35,
+            ]}
+            rotation={[0, t * 0.5, 0]}
+            receiveShadow
+          >
+            <cylinderGeometry
+              args={[0.16, 0.19, 0.045, 7]}
+            />
+
+            <meshStandardMaterial
+              color="#a8a1a0"
+              roughness={1}
+              flatShading
+            />
+          </mesh>
+        );
+      })}
+    </group>
+  );
+}
+
+function Lantern({ position }) {
+  return (
+    <group position={position}>
+      <mesh position={[0, 0.12, 0]} castShadow>
+        <cylinderGeometry args={[0.2, 0.25, 0.24, 6]} />
+        <meshStandardMaterial color="#77747a" />
+      </mesh>
+
+      <mesh position={[0, 0.52, 0]} castShadow>
+        <cylinderGeometry args={[0.075, 0.095, 0.65, 6]} />
+        <meshStandardMaterial color="#85818a" />
+      </mesh>
+
+      <mesh position={[0, 0.92, 0]} castShadow>
+        <boxGeometry args={[0.38, 0.36, 0.38]} />
+        <meshStandardMaterial
+          color="#f6d6ad"
+          emissive="#e9a46c"
+          emissiveIntensity={0.35}
+        />
+      </mesh>
+
+      <mesh position={[0, 1.17, 0]} castShadow>
+        <coneGeometry args={[0.34, 0.25, 4]} />
+        <meshStandardMaterial color="#55515a" />
+      </mesh>
+    </group>
+  );
+}
 
 export default function MainIsland({
   position = [0, 0, 0],
@@ -16,214 +79,126 @@ export default function MainIsland({
   onSelect,
   reducedMotion = false,
 }) {
-  const islandPosition = useMemo(
-    () => position,
-    [position]
-  );
-
-  const handleClick = (event) => {
-    event.stopPropagation();
-
-    if (onSelect) {
-      onSelect("main");
-    }
-  };
-
   return (
     <Float
-      speed={reducedMotion ? 0 : 0.35}
-      rotationIntensity={reducedMotion ? 0 : 0.01}
-      floatIntensity={reducedMotion ? 0 : 0.06}
+      speed={reducedMotion ? 0 : 0.3}
+      floatIntensity={reducedMotion ? 0 : 0.035}
+      rotationIntensity={0}
     >
-      <group
-        position={islandPosition}
-        scale={scale}
-      >
-
-        {/* ========================= */}
-        {/* FLOATING TERRAIN          */}
-        {/* ========================= */}
-
+      <group position={position} scale={scale}>
         <IslandTerrain
           radius={3.4}
-          depth={2.7}
+          depth={2.9}
           seed={21}
-          grassColor="#83a878"
-          rockColor="#625b63"
         />
-
-        {/* ========================= */}
-        {/* ANIMATED GRASS            */}
-        {/* ========================= */}
 
         <Grass
-          count={550}
-          radius={3.05}
-          position={[0, 0.3, 0]}
-          color="#9bbd87"
-          windStrength={
-            reducedMotion ? 0 : 0.035
-          }
+          count={260}
+          radius={2.85}
+          position={[0, 0.25, 0]}
+          color="#8baa79"
+          windStrength={reducedMotion ? 0 : 0.018}
         />
 
-        {/* ========================= */}
-        {/* ROCKS                     */}
-        {/* ========================= */}
-
         <Rocks
-          count={55}
-          radius={3.1}
-          position={[0, 0.3, 0]}
-          color="#79757d"
+          count={13}
+          radius={2.9}
+          position={[0, 0.25, 0]}
+          color="#807c83"
           minScale={0.08}
-          maxScale={0.28}
+          maxScale={0.18}
           seed={34}
         />
 
-        {/* ========================= */}
-        {/* SAKURA TREES              */}
-        {/* ========================= */}
-
         <SakuraTree
-          position={[-1.8, 0.3, -1.3]}
-          scale={0.85}
+          position={[-2, 0.25, -1.1]}
+          scale={1}
           seed={12}
-          windStrength={
-            reducedMotion ? 0 : 0.015
-          }
+          windStrength={reducedMotion ? 0 : 0.012}
         />
 
         <SakuraTree
-          position={[1.9, 0.3, -1.4]}
-          scale={0.65}
+          position={[0.2, 0.25, -2.1]}
+          scale={0.8}
           seed={48}
-          windStrength={
-            reducedMotion ? 0 : 0.02
-          }
+          windStrength={reducedMotion ? 0 : 0.01}
         />
 
         <SakuraTree
-          position={[-2.2, 0.3, 0.9]}
-          scale={0.5}
+          position={[-2.25, 0.25, 0.6]}
+          scale={0.6}
           seed={91}
-          windStrength={
-            reducedMotion ? 0 : 0.012
-          }
+          windStrength={reducedMotion ? 0 : 0.008}
         />
-
-        {/* ========================= */}
-        {/* JAPANESE TORII            */}
-        {/* ========================= */}
 
         <Torii
-          position={[-0.9, 0.3, 1.7]}
-          scale={0.75}
-          color="#b94850"
-          darkColor="#6e3038"
+          position={[-1.05, 0.25, 1.5]}
+          scale={0.7}
         />
 
-        {/* ========================= */}
-        {/* POND                      */}
-        {/* ========================= */}
+        <StonePath />
+
+        <Lantern position={[-2.1, 0.25, 1.6]} />
+        <Lantern position={[0.35, 0.25, 1.25]} />
 
         <Pond
-          position={[0.85, 0.34, 0.25]}
-          radiusX={1.1}
-          radiusZ={0.75}
+          position={[1.45, 0.285, 0.25]}
+          radiusX={0.95}
+          radiusZ={0.72}
           color="#75cbd3"
-          shoreColor="#6d917c"
           seed={21}
         />
 
-        {/* ========================= */}
-        {/* WATERFALL                 */}
-        {/* ========================= */}
+        <WaterChannel
+          start={[2.1, 0.29, 0.25]}
+          end={[3.25, 0.29, 0.25]}
+          width={0.48}
+        />
 
-        <group position={[3.1, -2.1, 0.25]}>
-
+        <group position={[3.28, -1.9, 0.25]}>
           <Waterfall
-            position={[0, 0, 0]}
-            width={1.1}
-            height={4.4}
+            width={0.95}
+            height={4.3}
             colorA="#318ca5"
             colorB="#d4f8ff"
           />
 
           <WaterParticles
-            position={[0, 2.2, 0.12]}
-            count={180}
-            width={1.1}
-            height={4.4}
-            color="#b8f1ff"
-            speed={1.3}
+            position={[0, 2.15, 0.1]}
+            count={130}
+            width={0.95}
+            height={4.3}
+            speed={1.1}
             reducedMotion={reducedMotion}
           />
-
         </group>
 
-        {/* ========================= */}
-        {/* SMALL STONE PATH          */}
-        {/* ========================= */}
-
-        {Array.from({ length: 7 }, (_, index) => (
-          <mesh
-            key={`path-${index}`}
-            position={[
-              -0.8 + index * 0.25,
-              0.34,
-              1.0 - index * 0.14,
-            ]}
-            rotation={[
-              0,
-              index * 0.3,
-              0,
-            ]}
-            receiveShadow
-          >
-            <cylinderGeometry
-              args={[0.17, 0.2, 0.035, 7]}
-            />
-
-            <meshStandardMaterial
-              color="#a7a1a0"
-              roughness={1}
-              flatShading
-            />
-          </mesh>
-        ))}
-
-        {/* ========================= */}
-        {/* ISLAND LABEL              */}
-        {/* ========================= */}
-
         <Text
-          position={[0, 4.1, 0]}
-          fontSize={0.38}
+          position={[0, 4.2, 0]}
+          fontSize={0.36}
           color="#f2a7b8"
           anchorX="center"
-          outlineWidth={0.012}
+          outlineWidth={0.01}
           outlineColor="#201820"
         >
           Japanese Garden
         </Text>
 
-        {/* ========================= */}
-        {/* INTERACTIVE AREA          */}
-        {/* ========================= */}
-
         <mesh
-          position={[0, 1.2, 0]}
-          onClick={handleClick}
+          position={[0, 1.1, 0]}
+          onClick={(event) => {
+            event.stopPropagation();
+            onSelect?.("main");
+          }}
         >
-          <sphereGeometry args={[3.5, 20, 16]} />
-
+          <sphereGeometry args={[3.3, 16, 12]} />
           <meshBasicMaterial
             transparent
             opacity={0}
             depthWrite={false}
+            colorWrite={false}
           />
         </mesh>
-
       </group>
     </Float>
   );
