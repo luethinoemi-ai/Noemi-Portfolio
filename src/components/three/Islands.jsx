@@ -1,5 +1,7 @@
 import { useMemo } from "react";
 import { Float, Text } from "@react-three/drei";
+import Waterfall from "./Waterfall";
+
 
 const COLORS = {
   grass: "#789b69",
@@ -273,6 +275,12 @@ function GardenIsland({ island, onSelect }) {
         <IslandBase />
 
         <Pond />
+
+        <Waterfall
+        position={[2.5, -2.1, 0.5]}
+        width={1.1}
+        height={4.5}
+        />
 
         <SakuraTree
           position={[-1.7, 0.3, -1]}
