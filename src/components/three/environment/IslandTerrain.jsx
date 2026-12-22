@@ -1,46 +1,76 @@
 import { useMemo } from "react";
 import * as THREE from "three";
 
-function createTerrainGeometry({
-  radius,
-  depth,
-  seed,
-  segments,
-}) {
-  const vertices = [];
+function createTerrain(radius, depth, seed, segments = 64) {
+  const positions = [];
+  const colors = [];
   const indices = [];
 
+  const grass = new THREE.Color("#87a879");
+  const earth = new THREE.Color("#756256");
+  const rock = new THREE.Color("#625d68");
+  const darkRock = new THREE.Color("#393944");
+
   const rings = [
-    { y: 0.18, scale: 0.96 },
-    { y: 0.05, scale: 1.0 },
-    { y: -0.28, scale: 0.91 },
-    { y: -0.75, scale: 0.72 },
-    { y: -1.25, scale: 0.48 },
-    { y: -depth, scale: 0.04 },
+    { y: 0.24, r: 0.0 },
+    { y: 0.24, r: 0.45 },
+    { y: 0.20, r: 0.8 },
+    { y: 0.12, r: 1.0 },
+    { y: -0.02, r: 1.03 },
+    { y: -0.22, r: 0.98 },
+    { y: -0.48, r: 0.85 },
+    { y: -0.85, r: 0.68 },
+    { y: -1.25, r: 0.48 },
+    { y: -1.8, r: 0.28 },
+    { y: -depth, r: 0.025 },
   ];
 
-  function noise(angle, ring) {
-    return (
-      Math.sin(angle * 3 + seed) * 0.09 +
-      Math.sin(angle * 7 + seed * 1.7) * 0.045 +
-      Math.cos(angle * 11 + ring) * 0.025
-    );
-  }
+  const random = (a, b) =>
+    Math.sin(a * 12.9898 + b * 78.233 + seed * 4.71);
 
   rings.forEach((ring, ringIndex) => {
     for (let i = 0; i < segments; i++) {
       const angle = (i / segments) * Math.PI * 2;
 
-      const variation = noise(angle, ringIndex);
+      const variation =
+        Math.sin(angle * 5 + seed) * 0.055 +
+        Math.cos(angle * 9 + seed * 0.7) * 0.035 +
+        Math.sin(angle * 13 + ringIndex) * 0.02;
 
-      const r =
-        radius * ring.scale * (1 + variation);
+      const r = radius * ring.r * (1 + variation);
 
-      vertices.push(
+      const heightVariation =
+        ringIndex > 3
+          ? random(i, ringIndex) * 0.055
+          : 0;
+
+      positions.push(
         Math.cos(angle) * r,
-        ring.y,
+        ring.y + heightVariation,
         Math.sin(angle) * r
       );
+
+      let color;
+
+      if (ringIndex <= 3) {
+        color = grass.clone();
+      } else if (ringIndex <= 5) {
+        color = earth.clone();
+      } else {
+        const blend = Math.min(
+          1,
+          (ringIndex - 5) / 5
+        );
+
+        color = rock.clone().lerp(darkRock, blend);
+      }
+
+      const brightness =
+        0.92 + random(i, ringIndex) * 0.06;
+
+      color.multiplyScalar(brightness);
+
+      colors.push(color.r, color.g, color.b);
     }
   });
 
@@ -53,24 +83,21 @@ function createTerrainGeometry({
       const c = (ring + 1) * segments + i;
       const d = (ring + 1) * segments + next;
 
-      indices.push(a, b, c);
-      indices.push(b, d, c);
+      indices.push(a, c, b);
+      indices.push(b, c, d);
     }
-  }
-
-  const topCenter = vertices.length / 3;
-  vertices.push(0, 0.18, 0);
-
-  for (let i = 0; i < segments; i++) {
-    const next = (i + 1) % segments;
-    indices.push(topCenter, i, next);
   }
 
   const geometry = new THREE.BufferGeometry();
 
   geometry.setAttribute(
     "position",
-    new THREE.Float32BufferAttribute(vertices, 3)
+    new THREE.Float32BufferAttribute(positions, 3)
+  );
+
+  geometry.setAttribute(
+    "color",
+    new THREE.Float32BufferAttribute(colors, 3)
   );
 
   geometry.setIndex(indices);
@@ -81,54 +108,29 @@ function createTerrainGeometry({
 
 export default function IslandTerrain({
   radius = 3,
-  depth = 2.2,
+  depth = 2.5,
   seed = 1,
   position = [0, 0, 0],
-  grassColor = "#779b70",
-  rockColor = "#655d61",
 }) {
   const geometry = useMemo(
-    () =>
-      createTerrainGeometry({
-        radius,
-        depth,
-        seed,
-        segments: 48,
-      }),
+    () => createTerrain(radius, depth, seed),
     [radius, depth, seed]
   );
 
   return (
-    <group position={position}>
-
-      <mesh
-        geometry={geometry}
-        castShadow
-        receiveShadow
-      >
-        <meshStandardMaterial
-          color={rockColor}
-          roughness={0.95}
-          metalness={0}
-          side={THREE.DoubleSide}
-          flatShading
-        />
-      </mesh>
-
-      <mesh
-        position={[0, 0.19, 0]}
-        receiveShadow
-      >
-        <cylinderGeometry
-          args={[radius * 0.95, radius * 0.95, 0.08, 48]}
-        />
-
-        <meshStandardMaterial
-          color={grassColor}
-          roughness={1}
-        />
-      </mesh>
-
-    </group>
+    <mesh
+      position={position}
+      geometry={geometry}
+      castShadow
+      receiveShadow
+    >
+      <meshStandardMaterial
+        vertexColors
+        roughness={0.95}
+        metalness={0}
+        flatShading
+        side={THREE.DoubleSide}
+      />
+    </mesh>
   );
 }

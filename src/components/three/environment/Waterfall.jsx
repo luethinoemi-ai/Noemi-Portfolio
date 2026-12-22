@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
@@ -157,6 +157,8 @@ function WaterStream({
   colorA,
   colorB,
 }) {
+  const shaderRef = useRef(null);
+
   const geometry = useMemo(
     () => createWaterfallGeometry(width, height),
     [width, height]
@@ -187,7 +189,11 @@ function WaterStream({
   );
 
   useFrame((state) => {
-    material.uniforms.uTime.value =
+    const shader = shaderRef.current;
+
+    if (!shader) return;
+
+    shader.uniforms.uTime.value =
       state.clock.elapsedTime;
   });
 
@@ -201,9 +207,14 @@ function WaterStream({
   return (
     <mesh
       geometry={geometry}
-      material={material}
       position={offset}
-    />
+    >
+      <primitive
+        object={material}
+        attach="material"
+        ref={shaderRef}
+      />
+    </mesh>
   );
 }
 

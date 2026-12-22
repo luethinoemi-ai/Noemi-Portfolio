@@ -261,8 +261,11 @@ const Aurora = ({
     paused,
     dpr
   };
-  const settingsRef = useRef(settings);
+const settingsRef = useRef(settings);
+
+useEffect(() => {
   settingsRef.current = settings;
+});
 
   useEffect(() => {
     const container = containerRef.current;

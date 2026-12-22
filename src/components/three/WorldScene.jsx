@@ -1,8 +1,9 @@
+import { Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
-import { Suspense } from "react";
 
 import MainIsland from "./islands/MainIsland";
+import PersonalRoom from "./room/PersonalRoom";
 
 export default function WorldScene({
   onSelect,
@@ -11,11 +12,7 @@ export default function WorldScene({
 }) {
   const isDark = theme !== "light";
 
-  const backgroundColor = isDark
-    ? "#0b0b0d"
-    : "#f7edf1";
-
-  const fogColor = isDark
+  const background = isDark
     ? "#0b0b0d"
     : "#f7edf1";
 
@@ -23,7 +20,7 @@ export default function WorldScene({
     <Canvas
       shadows
       camera={{
-        position: [8, 7, 11],
+        position: [11, 9, 16],
         fov: 42,
         near: 0.1,
         far: 100,
@@ -31,24 +28,17 @@ export default function WorldScene({
       dpr={[1, 1.5]}
       gl={{
         antialias: true,
-        alpha: false,
         powerPreference: "high-performance",
       }}
     >
-      
-      <color
-        attach="background"
-        args={[backgroundColor]}
-      />
+      <color attach="background" args={[background]} />
 
       <fog
         attach="fog"
-        args={[fogColor, 18, 38]}
+        args={[background, 25, 55]}
       />
 
-      <ambientLight
-        intensity={isDark ? 1.1 : 1.5}
-      />
+      <ambientLight intensity={isDark ? 0.9 : 1.3} />
 
       <hemisphereLight
         args={[
@@ -59,31 +49,36 @@ export default function WorldScene({
       />
 
       <directionalLight
-        position={[7, 11, 6]}
-        intensity={isDark ? 2.5 : 2}
-        color={isDark ? "#ffe4d6" : "#fff3e8"}
+        position={[8, 14, 9]}
+        intensity={isDark ? 2.4 : 2}
+        color="#ffe4d6"
         castShadow
         shadow-mapSize={[2048, 2048]}
-        shadow-camera-left={-12}
-        shadow-camera-right={12}
-        shadow-camera-top={12}
-        shadow-camera-bottom={-12}
+        shadow-camera-left={-20}
+        shadow-camera-right={20}
+        shadow-camera-top={20}
+        shadow-camera-bottom={-20}
         shadow-camera-near={0.5}
-        shadow-camera-far={35}
-        shadow-bias={-0.0003}
-        shadow-normalBias={0.02}
+        shadow-camera-far={45}
+        shadow-normalBias={0.025}
       />
 
       <directionalLight
-        position={[-6, 4, -5]}
-        intensity={isDark ? 0.65 : 0.5}
+        position={[-7, 5, -6]}
+        intensity={0.65}
         color="#b9c9ff"
       />
 
       <Suspense fallback={null}>
+        <PersonalRoom
+          position={[-4, -1.4, 1.8]}
+          scale={0.85}
+          onSelect={onSelect}
+        />
+
         <MainIsland
-          position={[0, 0, 0]}
-          scale={1}
+          position={[3.2, 2.0, -1]}
+          scale={0.9}
           onSelect={onSelect}
           reducedMotion={reducedMotion}
         />
@@ -91,14 +86,14 @@ export default function WorldScene({
 
       <OrbitControls
         makeDefault
-        enablePan={false}
+        enablePan
         enableDamping
         dampingFactor={0.06}
         minDistance={6}
-        maxDistance={20}
-        minPolarAngle={0.25}
-        maxPolarAngle={1.45}
-        target={[0, 0.2, 0]}
+        maxDistance={28}
+        minPolarAngle={0.2}
+        maxPolarAngle={1.5}
+        target={[0, 0.5, 0]}
       />
     </Canvas>
   );
