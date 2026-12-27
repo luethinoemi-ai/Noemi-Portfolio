@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ThemeContext } from "./context";
 
 const read = () =>
-  document.documentElement.dataset.theme === "light" ? "light" : "dark";
+  document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 
 export default function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(read);
@@ -11,7 +11,7 @@ export default function ThemeProvider({ children }) {
     const next = theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
     try {
-      localStorage.setItem("theme", next);
+      localStorage.setItem("nl-theme", next);
     } catch {
       /* ignore */
     }

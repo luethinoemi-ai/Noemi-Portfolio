@@ -1,6 +1,7 @@
 export default {
   meta: { title: "Noemi Lüthi · Portfolio" },
   nav: {
+    world: "Monde",
     home: "Accueil",
     about: "À propos",
     motorcycle: "Moto",
@@ -14,12 +15,16 @@ export default {
     toDark: "Passer au mode sombre",
   },
   hero: {
+    claim: "Des sites clairs et modernes pour les associations et petites entreprises.",
+    sub: "Je suis Noemi, apprentie développeuse d’applications en Suisse. J’aide à rendre les sites compréhensibles, soignés et agréables sur mobile.",
+    contact: "Me contacter",
+    explore: "Explorer mon monde",
     role: "Apprentie développeuse d’applications",
     cta: "Mes projets",
     phrases: [
-      "Je crée des applications et des sites web.",
+      "Je crée des sites que l’on aime visiter.",
+      "Je développe des applications et j’apprends chaque jour.",
       "Je dessine et je fais de la moto.",
-      "J’apprends quelque chose de nouveau chaque jour.",
     ],
   },
   quick: {
@@ -32,8 +37,11 @@ export default {
       text: "Code, applications et projets scolaires.",
     },
   },
-  about: { title: "À propos de moi", subtitle: "En dehors du code" },
+  about: { now: "Aujourd’hui", then: "Petite Noemi", thenAlt: "Noemi enfant", title: "À propos de moi", subtitle: "En dehors du code" },
   progress: {
+    cheatsheet: "Ma documentation GIBB",
+    site: "Site web",
+    repo: "Dépôt Git",
     title: "Mon apprentissage",
     lead: (title, n, total) =>
       `${title} · actuellement semestre ${n} sur ${total}`,
@@ -48,15 +56,47 @@ export default {
     lead: "Faire glisser ou cliquer pour parcourir la sélection.",
   },
   projects: { title: "Projets" },
+  gallery: { soon: "Les photos arrivent bientôt." },
   contact: {
+    copied: "Copié !",
     title: "Contact",
     lead: "Une question ou l’envie de collaborer ? Écris-moi, je me réjouis de chaque message.",
+  },
+  world: {
+    title: "Mon monde",
+    lead: "Des îles flottantes à explorer. Choisis une île et clique sur les objets.",
+    hint: "Glisser pour tourner · Défiler pour zoomer · Cliquer sur les objets",
+    loading: "Chargement du monde …",
+    noWebgl: "Ton navigateur ne peut pas afficher la 3D. Tout est aussi accessible par le menu.",
+    open: "Ouvrir →",
+    close: "Fermer",
+    islands: { all: "Vue d’ensemble", garden: "Jardin", room: "Ma chambre", dev: "Code", creative: "Art", moto: "Moto", research: "Recherche", gaming: "Gaming" },
+    items: {
+      noemi: ["Noemi", "Apprentie développeuse d’applications en Suisse."],
+      oreo: ["Oreo", "L’un de mes deux chats : blanc avec des taches noires."],
+      tais: ["Tais", "Mon autre chat : blanc avec des taches brunes."],
+      computer: ["Développement", "Mes projets et ce que j’en apprends."],
+      books: ["Apprentissage", "Mon parcours d’apprentissage."],
+      motorcycle: ["Moto", "Ma machine et des photos."],
+      drawings: ["Dessins", "Une sélection de mes travaux."],
+      github: ["GitHub", "Mes dépôts."],
+      research: ["Recherche", "Expériences : réseaux, cybersécurité, IA et astronomie."],
+      gaming: ["Gaming", "Jeux et futures expériences de jeu."],
+    },
+  },
+  offer: {
+    title: "Ce que je propose",
+    lead: "De la première idée au site terminé.",
+    items: [["Nouveau site", "Un site bien structuré pour votre association ou votre commerce."], ["Refonte", "Rendre votre site plus moderne, plus clair et adapté au mobile."], ["Entretien", "Mettre à jour les contenus et faire de petites modifications."]],
+    note: "Je suis encore en formation. Vous avez un contact personnel, un avis honnête et un travail soigné.",
+    button: "Faire une demande",
+    subject: "Demande de site web",
   },
   footer: { imprint: "Mentions légales" },
   impressum: {
     title: "Mentions légales",
     responsibleTitle: "Responsable du contenu",
-    place: "Lieu, Suisse",
+    place: "Suisse",
     emailLabel: "E-mail",
     disclaimerTitle: "Exclusion de responsabilité",
     disclaimer:

@@ -1,19 +1,13 @@
-import SkillTag from "./SkillTag";
+import Tags from "./Tags";
 
 export default function ProjectCard({ title, description, tech, github }) {
   return (
-    <article className="card">
+    <article className="card lift">
       <h3>{title}</h3>
       <p>{description}</p>
-      <div className="skill-list">
-        {tech.map((t) => (
-          <SkillTag key={t} name={t} />
-        ))}
-      </div>
+      <Tags items={tech} />
       {github && (
-        <a href={github} target="_blank" rel="noreferrer">
-          GitHub →
-        </a>
+        <a className="card-more" href={github} target="_blank" rel="noreferrer">GitHub →</a>
       )}
     </article>
   );

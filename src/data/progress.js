@@ -11,6 +11,10 @@ export const apprenticeship = {
   semesters: [
     {
       number: 3,
+      links: {
+        site: "https://luethinoemi-ai.github.io/Noemi-Gibb-Doc/",
+        repo: "https://github.com/luethinoemi-ai/Noemi-GIBB-Doc",
+      },
       modules: [
         {
           code: "M293",
@@ -38,16 +42,6 @@ export const apprenticeship = {
             "Interfaces utilisateur",
           ),
           status: "done",
-        },
-      ],
-    },
-    {
-      number: 4,
-      modules: [
-        {
-          code: "M###",
-          name: L("Folgt", "To follow", "À venir"),
-          status: "planned",
         },
       ],
     },

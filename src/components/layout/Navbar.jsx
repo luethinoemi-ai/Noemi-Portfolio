@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { FaMoon, FaSun } from "react-icons/fa";
+import { FaBars, FaMoon, FaSun, FaTimes } from "react-icons/fa";
+import { bikePhotos, drawings } from "../../data/gallery";
 import { languages, useLang } from "../../i18n/context";
 import { useTheme } from "../../theme/context";
-import "./Navbar.css";
 
 const routes = [
   { to: "/", key: "home" },
@@ -11,8 +11,13 @@ const routes = [
   { to: "/motorcycle", key: "motorcycle" },
   { to: "/drawings", key: "drawings" },
   { to: "/projects", key: "projects" },
+  { to: "/world", key: "world" },
   { to: "/contact", key: "contact" },
-];
+].filter(
+  ({ key }) =>
+    (key !== "motorcycle" || bikePhotos.length) &&
+    (key !== "drawings" || drawings.length),
+);
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -30,18 +35,17 @@ export default function Navbar() {
 
   return (
     <header className="navbar">
-      <Link to="/" className="navbar-logo" onClick={close}>
-        NL
+      <Link to="/" className="logo" onClick={close}>
+        NL.
       </Link>
 
-      <div className="navbar-tools">
+      <div className="tools">
         <div className="lang" role="group" aria-label={t.nav.language}>
           {languages.map((code) => (
             <button
               key={code}
               type="button"
-              className={`lang-btn ${code === lang ? "is-active" : ""}`}
-              aria-pressed={code === lang}
+                            aria-pressed={code === lang}
               onClick={() => setLang(code)}
             >
               {code.toUpperCase()}
@@ -65,21 +69,19 @@ export default function Navbar() {
 
         <button
           type="button"
-          className={`burger ${open ? "is-open" : ""}`}
+          className="icon-btn"
           onClick={() => setOpen(!open)}
           aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
           aria-expanded={open}
           aria-controls="menu"
         >
-          <span />
-          <span />
-          <span />
+          {open ? <FaTimes aria-hidden="true" /> : <FaBars aria-hidden="true" />}
         </button>
       </div>
 
-      {open && <div className="menu-backdrop" onClick={close} />}
+      {open && <div className="backdrop" onClick={close} />}
 
-      <nav id="menu" className={`menu ${open ? "is-open" : ""}`}>
+      <nav id="menu" className={`menu ${open ? "open" : ""}`}>
         <ul>
           {routes.map(({ to, key }) => (
             <li key={to}>

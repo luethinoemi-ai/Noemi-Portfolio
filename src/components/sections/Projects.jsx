@@ -7,7 +7,7 @@ export default function Projects() {
   return (
     <section id="projects" className="section">
       <h2>{t.projects.title}</h2>
-      <div className="project-grid">
+      <div className="grid">
         {projects.map((p) => (
           <ProjectCard key={p.title} {...p} description={loc(p.description)} />
         ))}

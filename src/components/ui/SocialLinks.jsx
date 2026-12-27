@@ -1,42 +1,47 @@
-import {
-  FaGithub,
-  FaInstagram,
-  FaTiktok,
-  FaDiscord,
-  FaEnvelope,
-} from "react-icons/fa";
+import { useState } from "react";
+import { FaGithub, FaInstagram, FaTiktok, FaDiscord, FaEnvelope } from "react-icons/fa";
 import { socials } from "../../data/links";
 import { useLang } from "../../i18n/context";
 
-const icons = {
-  github: FaGithub,
-  mail: FaEnvelope,
-  instagram: FaInstagram,
-  tiktok: FaTiktok,
-  discord: FaDiscord,
-};
+const icons = { github: FaGithub, mail: FaEnvelope, instagram: FaInstagram, tiktok: FaTiktok, discord: FaDiscord };
 
 export default function SocialLinks({ labels = false }) {
-  const { loc } = useLang(); // <-- Das hier hat gefehlt!
+  const { loc, t } = useLang();
+  const [copied, setCopied] = useState(false);
+
+  const copy = async (value) => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    } catch {
+      window.prompt("Discord", value);
+    }
+  };
 
   return (
-    <ul className={`socials ${labels ? "socials-labeled" : ""}`}>
-      {socials.map(({ name: rawName, href, icon }) => {
-        const name = loc(rawName);
+    <ul className="socials">
+      {socials.map(({ name: raw, href, icon, username }) => {
+        const name = loc(raw);
         const Icon = icons[icon];
-        const external = !href.startsWith("mailto:");
-
+        const content = (
+          <>
+            <Icon aria-hidden="true" />
+            {labels && <span>{username ? `${name}: ${username}` : name}</span>}
+          </>
+        );
         return (
-          <li key={name}>
-            <a
-              href={href}
-              aria-label={name}
-              title={name}
-              {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-            >
-              {Icon && <Icon aria-hidden="true" />}
-              {labels && <span>{name}</span>}
-            </a>
+          <li key={icon}>
+            {username ? (
+              <button type="button" onClick={() => copy(username)} aria-label={`${name}: ${username}`} title={username}>
+                {content}
+                <span role="status">{copied ? t.contact.copied : ""}</span>
+              </button>
+            ) : (
+              <a href={href} aria-label={name} title={name} {...(href.startsWith("mailto:") ? {} : { target: "_blank", rel: "noreferrer" })}>
+                {content}
+              </a>
+            )}
           </li>
         );
       })}

@@ -6,7 +6,7 @@ export default function Contact() {
   return (
     <section id="contact" className="section">
       <h2>{t.contact.title}</h2>
-      <p className="section-lead">{t.contact.lead}</p>
+      <p className="lead">{t.contact.lead}</p>
       <SocialLinks labels />
     </section>
   );

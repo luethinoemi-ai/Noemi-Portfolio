@@ -1,13 +1,13 @@
-import { drawings } from "../../data/drawings";
+import { drawings } from "../../data/gallery";
 import Gallery from "../ui/Gallery";
 import { useLang } from "../../i18n/context";
 
 export default function Drawings() {
   const { t } = useLang();
   return (
-    <section id="drawings" className="section">
+    <section className="section">
       <h2>{t.drawings.title}</h2>
-      <p className="section-lead">{t.drawings.lead}</p>
+      {drawings.length >= 4 && <p className="lead">{t.drawings.lead}</p>}
       <Gallery items={drawings} />
     </section>
   );
