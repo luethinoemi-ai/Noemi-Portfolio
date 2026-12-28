@@ -1,0 +1,22 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 120 80"
+  fill="none"
+>
+  <path
+    d="M15 65V15H28L61 54V15H73V65H60L27 26V65H15Z"
+    fill="#ffffff"
+  />
+
+  <path
+    d="M82 15V65H111V54H94V15H82Z"
+    fill="#ffffff"
+  />
+
+  <circle
+    cx="108"
+    cy="15"
+    r="4"
+    fill="#ffffff"
+  />
+</svg>
