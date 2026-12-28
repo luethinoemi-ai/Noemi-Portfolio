@@ -19,7 +19,7 @@ const routes = [
 ].filter(
   ({ key }) =>
     (key !== "motorcycle" || bikePhotos.length > 0) &&
-    (key !== "drawings" || drawings.length > 0)
+    (key !== "drawings" || drawings.length > 0),
 );
 
 export default function Navbar() {
@@ -44,94 +44,82 @@ export default function Navbar() {
     };
   }, []);
 
-  const themeLabel =
-    theme === "dark" ? t.nav.toLight : t.nav.toDark;
+  const themeLabel = theme === "dark" ? t.nav.toLight : t.nav.toDark;
 
-const logoSrc = `${import.meta.env.BASE_URL}images/noemi-logo-${
-  theme === "light" ? "light" : "dark"
-}.png`;
+  const logoSrc = `${import.meta.env.BASE_URL}images/noemi-logo-${
+    theme === "light" ? "light" : "dark"
+  }.png`;
 
   return (
     <header className="navbar">
-      <div className="navbar-inner"></div>
-      {/* Personal logo */}
-      <Link
-  to="/"
-  className="logo"
-  onClick={close}
-  aria-label="Noemi Lüthi - Home"
->
-  <img
-    src={logoSrc}
-    alt=""
-    className="navbar-logo"
-    width="46"
-    height="46"
-  />
-</Link>
-
-      {/* Navigation tools */}
-      <div className="tools">
-        {/* Language selector */}
-        <div
-          className="lang"
-          role="group"
-          aria-label={t.nav.language}
+      <div className="navbar-inner">
+        {/* Personal logo */}
+        <Link
+          to="/"
+          className="logo"
+          onClick={close}
+          aria-label="Noemi Lüthi - Home"
         >
-          {languages.map((code) => (
-            <button
-              key={code}
-              type="button"
-              aria-pressed={code === lang}
-              onClick={() => setLang(code)}
-            >
-              {code.toUpperCase()}
-            </button>
-          ))}
+          <img
+            src={logoSrc}
+            alt=""
+            className="navbar-logo"
+            width="46"
+            height="46"
+          />
+        </Link>
+
+        {/* Navigation tools */}
+        <div className="tools">
+          {/* Language selector */}
+          <div className="lang" role="group" aria-label={t.nav.language}>
+            {languages.map((code) => (
+              <button
+                key={code}
+                type="button"
+                aria-pressed={code === lang}
+                onClick={() => setLang(code)}
+              >
+                {code.toUpperCase()}
+              </button>
+            ))}
+          </div>
+
+          {/* Theme toggle */}
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={toggle}
+            aria-label={themeLabel}
+            title={themeLabel}
+          >
+            {theme === "dark" ? (
+              <FaSun aria-hidden="true" />
+            ) : (
+              <FaMoon aria-hidden="true" />
+            )}
+          </button>
+
+          {/* Menu toggle */}
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={() => setOpen((previous) => !previous)}
+            aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
+            aria-expanded={open}
+            aria-controls="menu"
+          >
+            {open ? (
+              <FaTimes aria-hidden="true" />
+            ) : (
+              <FaBars aria-hidden="true" />
+            )}
+          </button>
         </div>
-
-        {/* Theme toggle */}
-        <button
-          type="button"
-          className="icon-btn"
-          onClick={toggle}
-          aria-label={themeLabel}
-          title={themeLabel}
-        >
-          {theme === "dark" ? (
-            <FaSun aria-hidden="true" />
-          ) : (
-            <FaMoon aria-hidden="true" />
-          )}
-        </button>
-
-        {/* Menu toggle */}
-        <button
-          type="button"
-          className="icon-btn"
-          onClick={() => setOpen((previous) => !previous)}
-          aria-label={
-            open ? t.nav.closeMenu : t.nav.openMenu
-          }
-          aria-expanded={open}
-          aria-controls="menu"
-        >
-          {open ? (
-            <FaTimes aria-hidden="true" />
-          ) : (
-            <FaBars aria-hidden="true" />
-          )}
-        </button>
       </div>
 
       {/* Backdrop */}
-      {open && (
-        <div
-          className="backdrop"
-          onClick={close}
-          aria-hidden="true"
-        />
-      )}
+      {open && <div className="backdrop" onClick={close} aria-hidden="true" />}
 
       {/* Navigation menu */}
       <nav
