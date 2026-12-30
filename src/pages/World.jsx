@@ -18,7 +18,9 @@ export default function World() {
   const { t } = useLang();
   const { theme } = useTheme();
   const w = t.world;
-  const [focus, setFocus] = useState(null);
+  /* Am Handy startet die Welt nah beim Garten, sonst wären die Inseln winzig */
+  const [focus, setFocus] = useState(() => (window.matchMedia("(max-width: 700px)").matches ? "garden" : null));
+  const [touch] = useState(() => window.matchMedia("(pointer: coarse)").matches);
   const [selected, setSelected] = useState(null);
   const [supported] = useState(hasWebgl);
   const [animate] = useState(() => !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -72,7 +74,7 @@ export default function World() {
               </div>
             )}
           </div>
-          <p className="hint">{w.hint}</p>
+          <p className="hint">{touch ? w.hintTouch : w.hint}</p>
         </>
       )}
     </section>

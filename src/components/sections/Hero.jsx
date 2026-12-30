@@ -53,11 +53,10 @@ export default function Hero() {
           />
         </div>
         <Typewriter key={lang} phrases={t.hero.phrases} />
-        <p className="claim">{t.hero.claim}</p>
         <p className="sub">{t.hero.sub}</p>
         <div className="actions">
-          <Link to="/contact" className="btn">{t.hero.contact}</Link>
-          <Link to="/projects" className="btn ghost">{t.hero.cta}</Link>
+          <Link to="/projects" className="btn">{t.hero.cta}</Link>
+          <Link to="/contact" className="btn ghost">{t.hero.contact}</Link>
         </div>
       </div>
       <Portraits />

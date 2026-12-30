@@ -26,3 +26,38 @@
 .navbar .logo:hover .navbar-logo {
   transform: scale(1.06);
 }
+
+/* Ab 1000px: Links sichtbar, kein Burger-Menü */
+.navlinks {
+  display: none;
+}
+
+@media (min-width: 1000px) {
+  .navlinks {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  .navlinks a {
+    padding: 0.45rem 0.7rem;
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 0.9rem;
+    transition: color 0.2s, background 0.2s;
+  }
+
+  .navlinks a:hover {
+    color: var(--text);
+  }
+
+  .navlinks a.active {
+    color: var(--accent-light);
+    background: color-mix(in srgb, var(--accent) 15%, transparent);
+  }
+
+  .navbar .burger,
+  .navbar .menu,
+  .navbar .backdrop {
+    display: none;
+  }
+}

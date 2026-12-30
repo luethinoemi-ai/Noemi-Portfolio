@@ -1,14 +1,17 @@
-import Tags from "./Tags";
-
+/* Die ganze Karte führt zum GitHub-Repo */
 export default function ProjectCard({ title, description, tech, github }) {
   return (
-    <article className="card lift">
+    <a className="card" href={github} target="_blank" rel="noreferrer">
       <h3>{title}</h3>
       <p>{description}</p>
-      <Tags items={tech} />
-      {github && (
-        <a className="card-more" href={github} target="_blank" rel="noreferrer">GitHub →</a>
+      {tech && (
+        <ul className="tags">
+          {tech.map((name) => (
+            <li key={name}><span>{name}</span></li>
+          ))}
+        </ul>
       )}
-    </article>
+      <span className="card-more">GitHub ↗</span>
+    </a>
   );
 }

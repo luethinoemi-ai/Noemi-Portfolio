@@ -16,7 +16,7 @@ export default {
   },
   hero: {
     claim: "Clear, modern websites for clubs and small businesses.",
-    sub: "I’m Noemi, an apprentice application developer from Switzerland. I help make websites easy to understand, good-looking and comfortable on phones.",
+    sub: "I’m Noemi, an apprentice application developer from Switzerland. I build clear websites that also work well on phones.",
     contact: "Get in touch",
     explore: "Explore my world",
     role: "Apprentice application developer",
@@ -28,6 +28,7 @@ export default {
     ],
   },
   quick: {
+    world: { title: "My world", text: "Floating 3D islands to explore." },
     more: "View →",
     about: { title: "About me", text: "Who I am and what drives me." },
     motorcycle: { title: "Motorcycle", text: "My bike and what I do with it." },
@@ -37,8 +38,7 @@ export default {
   about: { now: "Today", then: "Little Noemi", thenAlt: "Noemi as a child", title: "About me", subtitle: "Beyond the code" },
   progress: {
     cheatsheet: "My GIBB documentation",
-    site: "Website",
-    repo: "Git repo",
+    cheatsheetText: "Notes and learning material for my modules",
     title: "My apprenticeship",
     lead: (title, n, total) => `${title} · currently semester ${n} of ${total}`,
     aria: "Apprenticeship progress",
@@ -51,7 +51,7 @@ export default {
     title: "Drawings",
     lead: "Drag or click to browse the selection.",
   },
-  projects: { title: "Projects" },
+  projects: { title: "Projects", soon: "Work in progress" },
   gallery: { soon: "Photos coming soon." },
   contact: {
     copied: "Copied!",
@@ -62,6 +62,7 @@ export default {
     title: "My world",
     lead: "Floating islands to explore. Pick an island and click the objects.",
     hint: "Drag to rotate · Scroll to zoom · Click objects",
+    hintTouch: "Swipe to rotate · Pinch to zoom · Tap objects",
     loading: "Loading world …",
     noWebgl: "Your browser cannot display 3D content. Everything is also available in the menu.",
     open: "Open →",

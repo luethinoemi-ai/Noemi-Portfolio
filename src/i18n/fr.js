@@ -16,7 +16,7 @@ export default {
   },
   hero: {
     claim: "Des sites clairs et modernes pour les associations et petites entreprises.",
-    sub: "Je suis Noemi, apprentie développeuse d’applications en Suisse. J’aide à rendre les sites compréhensibles, soignés et agréables sur mobile.",
+    sub: "Je suis Noemi, apprentie développeuse d’applications en Suisse. Je crée des sites clairs, agréables aussi sur téléphone.",
     contact: "Me contacter",
     explore: "Explorer mon monde",
     role: "Apprentie développeuse d’applications",
@@ -28,6 +28,7 @@ export default {
     ],
   },
   quick: {
+    world: { title: "Mon monde", text: "Des îles flottantes en 3D à explorer." },
     more: "Voir →",
     about: { title: "À propos", text: "Qui je suis et ce qui me motive." },
     motorcycle: { title: "Moto", text: "Ma machine et ce que j’en fais." },
@@ -40,8 +41,7 @@ export default {
   about: { now: "Aujourd’hui", then: "Petite Noemi", thenAlt: "Noemi enfant", title: "À propos de moi", subtitle: "En dehors du code" },
   progress: {
     cheatsheet: "Ma documentation GIBB",
-    site: "Site web",
-    repo: "Dépôt Git",
+    cheatsheetText: "Notes et supports pour mes modules",
     title: "Mon apprentissage",
     lead: (title, n, total) =>
       `${title} · actuellement semestre ${n} sur ${total}`,
@@ -55,7 +55,7 @@ export default {
     title: "Dessins",
     lead: "Faire glisser ou cliquer pour parcourir la sélection.",
   },
-  projects: { title: "Projets" },
+  projects: { title: "Projets", soon: "En construction" },
   gallery: { soon: "Les photos arrivent bientôt." },
   contact: {
     copied: "Copié !",
@@ -66,6 +66,7 @@ export default {
     title: "Mon monde",
     lead: "Des îles flottantes à explorer. Choisis une île et clique sur les objets.",
     hint: "Glisser pour tourner · Défiler pour zoomer · Cliquer sur les objets",
+    hintTouch: "Glisser pour tourner · Pincer pour zoomer · Toucher les objets",
     loading: "Chargement du monde …",
     noWebgl: "Ton navigateur ne peut pas afficher la 3D. Tout est aussi accessible par le menu.",
     open: "Ouvrir →",

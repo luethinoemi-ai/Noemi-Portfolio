@@ -1,12 +1,12 @@
 import { Link } from "react-router-dom";
 import { useLang } from "../../i18n/context";
 
-const items = ["about", "motorcycle", "drawings", "projects"];
+const items = ["about", "projects", "world"];
 
 export default function QuickLinks() {
   const { t } = useLang();
   return (
-    <section className="section">
+    <section className="section quick">
       <div className="grid">
         {items.map((key) => (
           <Link key={key} to={`/${key}`} className="card">

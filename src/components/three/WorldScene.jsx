@@ -7,7 +7,7 @@ import { Island } from "./parts";
 import { Creative, Dev, Gaming, Garden, Moto, Research, Room } from "./islands";
 
 const content = { garden: Garden, room: Room, dev: Dev, creative: Creative, moto: Moto, research: Research, gaming: Gaming };
-const overview = { target: new Vector3(0, -1, 0), offset: new Vector3(0, 20, 34) };
+const overview = { target: new Vector3(0, -1, 0), offset: new Vector3(0, 16, 28) };
 const close = new Vector3(3, 5, 10);
 
 /* Fliegt sanft zur gewählten Insel, danach ist die Kamera wieder frei */
@@ -48,7 +48,7 @@ export default function WorldScene({ focus, onSelect, theme, animate, labels }) 
   const hot = (id) => ({ id, label: labels.items[id][0], onSelect });
 
   return (
-    <Canvas shadows="percentage" dpr={[1, 1.5]} camera={{ position: [0, 19, 34], fov: 42 }}>
+    <Canvas shadows="percentage" dpr={[1, 1.5]} camera={{ position: [0, 15, 28], fov: 42 }}>
       <color attach="background" args={[background]} />
       <hemisphereLight args={[dark ? "#c8ddff" : "#ffffff", "#8d6b74", dark ? 1.3 : 1.7]} />
       <directionalLight

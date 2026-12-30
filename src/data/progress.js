@@ -11,10 +11,7 @@ export const apprenticeship = {
   semesters: [
     {
       number: 3,
-      links: {
-        site: "https://luethinoemi-ai.github.io/Noemi-Gibb-Doc/",
-        repo: "https://github.com/luethinoemi-ai/Noemi-GIBB-Doc",
-      },
+      doc: "https://luethinoemi-ai.github.io/Noemi-Gibb-Doc/",
       modules: [
         {
           code: "M293",

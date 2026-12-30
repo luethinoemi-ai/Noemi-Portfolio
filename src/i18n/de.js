@@ -16,7 +16,7 @@ export default {
   },
   hero: {
     claim: "Klare, moderne Webseiten für Vereine und kleine Firmen.",
-    sub: "Ich bin Noemi, lernende Applikationsentwicklerin aus der Schweiz. Ich helfe dabei, Webseiten verständlich, schön und auf dem Handy gut nutzbar zu machen.",
+    sub: "Ich bin Noemi, lernende Applikationsentwicklerin aus der Schweiz. Ich baue klare Webseiten, die auch auf dem Handy gut funktionieren.",
     contact: "Kontakt aufnehmen",
     explore: "Meine Welt entdecken",
     role: "Lernende Applikationsentwicklerin",
@@ -28,6 +28,7 @@ export default {
     ],
   },
   quick: {
+    world: { title: "Meine Welt", text: "Schwebende 3D-Inseln zum Erkunden." },
     more: "Ansehen →",
     about: { title: "Über mich", text: "Wer ich bin und was mich antreibt." },
     motorcycle: {
@@ -40,8 +41,7 @@ export default {
   about: { now: "Heute", then: "Kleine Noemi", thenAlt: "Noemi als Kind", title: "Über mich", subtitle: "Neben dem Code" },
   progress: {
     cheatsheet: "Meine GIBB-Dokumentation",
-    site: "Webseite",
-    repo: "Git-Repo",
+    cheatsheetText: "Notizen und Lernmaterial zu meinen Modulen",
     title: "Meine Lehre",
     lead: (title, n, total) => `${title} · aktuell Semester ${n} von ${total}`,
     aria: "Fortschritt der Lehre",
@@ -54,7 +54,7 @@ export default {
     title: "Zeichnungen",
     lead: "Ziehen oder klicken, um durch die Auswahl zu blättern.",
   },
-  projects: { title: "Projekte" },
+  projects: { title: "Projekte", soon: "Im Aufbau" },
   gallery: { soon: "Fotos folgen bald." },
   contact: {
     copied: "Kopiert!",
@@ -65,6 +65,7 @@ export default {
     title: "Meine Welt",
     lead: "Schwebende Inseln zum Erkunden. Wähle eine Insel und klicke auf die Objekte.",
     hint: "Ziehen zum Drehen · Scrollen zum Zoomen · Objekte anklicken",
+    hintTouch: "Wischen zum Drehen · Zwei Finger zum Zoomen · Objekte antippen",
     loading: "Welt wird geladen …",
     noWebgl: "Dein Browser kann keine 3D-Inhalte darstellen. Alles findest du auch über das Menü.",
     open: "Öffnen →",

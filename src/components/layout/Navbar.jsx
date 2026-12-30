@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { FaBars, FaMoon, FaSun, FaTimes } from "react-icons/fa";
 
-import { bikePhotos, drawings } from "../../data/gallery";
 import { languages, useLang } from "../../i18n/context";
 import { useTheme } from "../../theme/context";
 
@@ -16,11 +15,7 @@ const routes = [
   { to: "/projects", key: "projects" },
   { to: "/world", key: "world" },
   { to: "/contact", key: "contact" },
-].filter(
-  ({ key }) =>
-    (key !== "motorcycle" || bikePhotos.length > 0) &&
-    (key !== "drawings" || drawings.length > 0),
-);
+];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -69,6 +64,15 @@ export default function Navbar() {
           />
         </Link>
 
+        {/* Sichtbare Links am Computer */}
+        <nav className="navlinks" aria-label="Main navigation">
+          {routes.map(({ to, key }) => (
+            <NavLink key={to} to={to} end={to === "/"} onClick={close}>
+              {t.nav[key]}
+            </NavLink>
+          ))}
+        </nav>
+
         {/* Navigation tools */}
         <div className="tools">
           {/* Language selector */}
@@ -103,7 +107,7 @@ export default function Navbar() {
           {/* Menu toggle */}
           <button
             type="button"
-            className="icon-btn"
+            className="icon-btn burger"
             onClick={() => setOpen((previous) => !previous)}
             aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
             aria-expanded={open}

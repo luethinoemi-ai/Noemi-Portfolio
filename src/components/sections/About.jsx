@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import Portraits from "../ui/Portraits";
 import { about, photo } from "../../data/about";
 import { useLang } from "../../i18n/context";
@@ -11,7 +12,7 @@ export default function About() {
         <div className="intro">
           {loc(about.intro).map((text) => <p key={text}>{text}</p>)}
         </div>
-        <Portraits />
+        <Portraits single />
       </div>
       <dl className="facts">
         {about.facts.map((f) => (
@@ -22,12 +23,13 @@ export default function About() {
         ))}
       </dl>
       <h2 style={{ marginTop: "4rem" }}>{t.about.subtitle}</h2>
-      <div className="grid">
+      <div className="grid two">
         {about.interests.map((i) => (
-          <article key={loc(i.title)} className="card lift">
+          <Link key={i.to} to={i.to} className="card">
             <h3>{loc(i.title)}</h3>
             <p>{loc(i.text)}</p>
-          </article>
+            <span className="card-more">{loc(i.cta)} →</span>
+          </Link>
         ))}
       </div>
     </section>
